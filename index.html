@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharjeel Shahid Rajpoot — AI Agents & Automation Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E18;
+    --panel:#11162700;
+    --panel-solid:#121729;
+    --panel-2:#161C33;
+    --line:#232A45;
+    --line-soft:#1A2038;
+    --text:#EDF1F7;
+    --muted:#8B93AC;
+    --muted-2:#5C6480;
+    --cyan:#5EEAD4;
+    --amber:#FFB86B;
+    --violet:#A78BFA;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(94,234,212,0.09), transparent 38%),
+      radial-gradient(circle at 88% 20%, rgba(167,139,250,0.08), transparent 42%),
+      radial-gradient(circle at 50% 85%, rgba(255,184,107,0.05), transparent 45%),
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:auto, auto, auto, 44px 44px, 44px 44px;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--cyan); color:#0A0E18;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(94,234,212,0.15);
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    backdrop-filter:blur(12px);
+    background:rgba(10,14,24,0.7);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:66px;}
+  .logo{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500; font-size:13px;
+    color:var(--text);
+    display:flex; align-items:center; gap:8px;
+    white-space:nowrap;
+  }
+  @media (max-width:480px){ .logo{font-size:11.5px;} }
+  .logo .dot{width:8px;height:8px;border-radius:2px; background:var(--cyan); transform:rotate(45deg); box-shadow:0 0 10px var(--cyan);}
+  .navlinks{display:flex; gap:28px; font-size:14px; color:var(--muted);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--cyan);}
+  .navcta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    border:1px solid var(--line);
+    padding:8px 14px;
+    border-radius:8px;
+    color:var(--text);
+    transition:border-color .2s, background .2s;
+  }
+  .navcta:hover{border-color:var(--cyan); background:rgba(94,234,212,0.06);}
+  @media (max-width:800px){ .navlinks{display:none;} }
+
+  /* HERO */
+  header.hero{padding:148px 0 60px; position:relative;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:54px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .avatar-row{display:flex; align-items:center; gap:16px; margin-bottom:24px;}
+  .avatar{
+    width:76px; height:76px; border-radius:50%;
+    background:linear-gradient(145deg, #1B2340, #0F1424);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    position:relative; flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(94,234,212,0.06);
+  }
+  .avatar img{width:100%; height:100%; object-fit:cover; object-position:top center; border-radius:50%;}
+  .avatar .mono{
+    font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:16px;
+    background:linear-gradient(135deg, var(--cyan), var(--violet));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .avatar .ring{
+    position:absolute; inset:-5px; border-radius:50%;
+    border:1px dashed rgba(94,234,212,0.35);
+    animation:spin 18s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg);} }
+  .avatar-meta{display:flex; flex-direction:column; gap:3px;}
+  .avatar-meta .name{font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px;}
+  .avatar-meta .status{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted); display:flex; align-items:center; gap:6px;}
+  .avatar-meta .status::before{content:""; width:6px; height:6px; border-radius:50%; background:#4ADE80; box-shadow:0 0 6px #4ADE80;}
+
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 52px);
+    line-height:1.08;
+    margin:0 0 16px;
+  }
+  .hero h1 span{
+    background:linear-gradient(135deg, var(--cyan), #38BDF8);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.role{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--amber);
+    font-size:14.5px;
+    margin-bottom:18px;
+    letter-spacing:0.01em;
+  }
+  .hero p.desc{color:var(--muted); font-size:16px; max-width:520px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px; border-radius:10px;
+    font-size:14.5px; font-weight:500;
+    transition:transform .2s, box-shadow .2s, background .2s, border-color .2s;
+  }
+  .btn-primary{background:var(--cyan); color:#0A0E18;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 26px rgba(94,234,212,0.28);}
+  .btn-ghost{border:1px solid var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--muted-2); transform:translateY(-2px);}
+  .btn-sm{padding:9px 14px; font-size:13px; border-radius:8px;}
+
+  /* STATS STRIP */
+  .stats{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line); border-radius:var(--radius);
+    margin-top:56px; overflow:hidden;
+  }
+  @media (max-width:700px){ .stats{grid-template-columns:repeat(2,1fr);} }
+  .stat{
+    padding:22px 20px; border-right:1px solid var(--line);
+    background:rgba(18,23,41,0.5);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:600; color:var(--cyan);}
+  .stat .lbl{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:0.06em;}
+
+  /* WORKFLOW DIAGRAM */
+  .flow-card{
+    background:var(--panel-solid);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    position:relative;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.5);
+  }
+  .flow-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--muted);
+    display:flex; justify-content:space-between; margin-bottom:8px;
+  }
+  .flow-card .tag .status{color:var(--cyan);}
+  svg.flow{width:100%; height:auto; display:block;}
+  .flow-path{ fill:none; stroke:var(--line); stroke-width:2; }
+  .flow-path.active{ stroke:var(--cyan); stroke-dasharray:6 7; animation:dash 1.4s linear infinite; }
+  @keyframes dash{ to{ stroke-dashoffset:-52; } }
+  .flow-dot{ fill:var(--cyan); filter:drop-shadow(0 0 5px rgba(94,234,212,0.9)); }
+  .node-rect{fill:var(--panel-2); stroke:var(--line); stroke-width:1.4;}
+  .node-rect.hi{stroke:var(--cyan);}
+  .node-text{font-family:'IBM Plex Mono', monospace; font-size:11px; fill:var(--text);}
+  .node-sub{font-family:'IBM Plex Mono', monospace; font-size:9px; fill:var(--muted);}
+  @media (prefers-reduced-motion: reduce){
+    .flow-path.active{animation:none;} .avatar .ring{animation:none;}
+  }
+
+  section{padding:100px 0;}
+  .section-head{margin-bottom:48px; max-width:640px;}
+  .section-head h2{font-size:clamp(24px,3vw,32px); margin-top:10px;}
+  .section-head p{color:var(--muted); margin-top:12px; font-size:15px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:50px;}
+  @media (max-width:840px){ .about-grid{grid-template-columns:1fr;} }
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:15.5px;}
+  .about-grid strong{color:var(--text); font-weight:600;}
+  .quote-block{
+    border-left:2px solid var(--cyan); padding-left:18px; margin-top:26px;
+    font-family:'Space Grotesk', sans-serif; font-size:17px; color:var(--text);
+  }
+  .portrait-card{
+    position:relative; border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line); aspect-ratio:4/5;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .portrait-card img{width:100%; height:80%; object-fit:cover; display:block;}
+  .portrait-card::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(10,14,24,0.92) 100%);
+  }
+  .portrait-tag{
+    position:absolute; left:18px; bottom:18px; z-index:2;
+    display:flex; flex-direction:column;
+  }
+  .flyer-card{
+    border-radius:var(--radius); overflow:hidden;
+    border:1px solid var(--line);
+    background:var(--panel-solid);
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+  .flyer-card img{width:100%; height:auto; display:block; object-fit:contain;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:linear-gradient(180deg, rgba(18,23,41,0.7), rgba(18,23,41,0.3));
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; position:relative; overflow:hidden;
+    transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--cyan); transform:translateY(-4px);}
+  .service-card .idx{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted-2);
+    position:absolute; top:22px; right:24px;
+  }
+  .service-card h3{font-size:16.5px; margin:6px 0 10px; padding-right:30px;}
+  .service-card p{color:var(--muted); font-size:14px; margin-bottom:16px;}
+  .service-card ul{list-style:none; display:flex; flex-direction:column; gap:7px;}
+  .service-card li{font-size:13px; color:var(--muted); display:flex; gap:8px;}
+  .service-card li::before{content:"—"; color:var(--cyan); flex-shrink:0;}
+
+  /* SKILLS */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  @media (max-width:800px){ .skill-groups{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:520px){ .skill-groups{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--panel-solid); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; transition:border-color .2s, transform .2s;
+  }
+  .skill-card:hover{border-color:var(--muted-2); transform:translateY(-3px);}
+  .skill-card .icon{
+    width:34px; height:34px; border-radius:8px;
+    background:rgba(94,234,212,0.08); color:var(--cyan);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; margin-bottom:14px;
+  }
+  .skill-card h3{font-size:15.5px; margin-bottom:10px;}
+  .skill-card .tags{display:flex; flex-wrap:wrap; gap:7px;}
+  .skill-card .tags span{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);
+    border:1px solid var(--line); padding:4px 8px; border-radius:6px;
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  @media (max-width:760px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--panel-solid); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .proj-card:hover{border-color:var(--cyan); transform:translateY(-4px); box-shadow:0 20px 40px -24px rgba(94,234,212,0.25);}
+  .proj-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
+  .proj-top h3{font-size:17px;}
+  .badge{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px;
+    padding:4px 9px; border-radius:20px; white-space:nowrap;
+  }
+  .badge.client{background:rgba(255,184,107,0.12); color:var(--amber); border:1px solid rgba(255,184,107,0.3);}
+  .badge.personal{background:rgba(167,139,250,0.12); color:var(--violet); border:1px solid rgba(167,139,250,0.3);}
+  .proj-card p{color:var(--muted); font-size:14px;}
+  .proj-tags{display:flex; flex-wrap:wrap; gap:7px;}
+  .proj-tags span{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:var(--cyan);
+    background:rgba(94,234,212,0.06); padding:3px 8px; border-radius:6px;
+  }
+  .proj-footer{display:flex; gap:10px; margin-top:auto; padding-top:6px;}
+  .proj-link{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    display:flex; align-items:center; gap:6px;
+    color:var(--muted); border:1px solid var(--line); padding:7px 12px; border-radius:8px;
+    transition:border-color .2s, color .2s;
+  }
+  .proj-link:hover{border-color:var(--cyan); color:var(--cyan);}
+
+  /* PROCESS */
+  .process{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  @media (max-width:800px){ .process{grid-template-columns:repeat(2,1fr);} }
+  .p-step{padding:28px 24px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); position:relative; background:rgba(18,23,41,0.35);}
+  .p-step:nth-child(4){border-right:none;}
+  @media (max-width:800px){ .p-step:nth-child(2n){border-right:none;} }
+  .p-step .n{font-family:'IBM Plex Mono', monospace; color:var(--cyan); font-size:12px; margin-bottom:12px;}
+  .p-step h3{font-size:15.5px; margin-bottom:8px;}
+  .p-step p{color:var(--muted); font-size:13.5px;}
+
+  /* EXPERIENCE */
+  .timeline{border-left:1px solid var(--line); padding-left:30px; display:flex; flex-direction:column; gap:40px; margin-left:6px;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:""; position:absolute; left:-36px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--cyan);
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--amber); margin-bottom:6px;}
+  .tl-item h3{font-size:17px; margin-bottom:2px;}
+  .tl-item .org{color:var(--muted); font-size:13.5px; margin-bottom:10px;}
+  .tl-item ul{color:var(--muted); font-size:14.5px; padding-left:18px; display:flex; flex-direction:column; gap:5px;}
+
+  /* EDUCATION */
+  .edu-card{
+    background:var(--panel-solid); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .edu-card h3{font-size:17px; margin-bottom:4px;}
+  .edu-card .org{color:var(--muted); font-size:14px;}
+  .edu-card .date{font-family:'IBM Plex Mono', monospace; color:var(--cyan); font-size:13px;}
+
+  /* CONTACT / FOOTER */
+  footer{ border-top:1px solid var(--line); padding:90px 0 40px; text-align:center; position:relative; }
+  footer h2{font-size:clamp(26px,4vw,40px); margin-bottom:16px;}
+  footer p{color:var(--muted); margin-bottom:34px; max-width:480px; margin-left:auto; margin-right:auto;}
+  .contact-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:56px;}
+  .foot-links{display:flex; justify-content:center; gap:26px; font-size:13.5px; color:var(--muted); margin-bottom:26px; flex-wrap:wrap;}
+  .foot-links a:hover{color:var(--cyan);}
+  .foot-bottom{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--muted-2);}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Sharjeel Shahid Rajpoot</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="navcta" href="mailto:shahidsharjeel117@gmail.com">Say hello →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="avatar-row">
+          <div class="avatar">
+            <img src="my-photo.jpeg" alt="Sharjeel Shahid Rajpoot">
+            <div class="ring"></div>
+          </div>
+          <div class="avatar-meta">
+            <span class="name">Sharjeel Shahid Rajpoot</span>
+            <span class="status">Open to new projects</span>
+          </div>
+        </div>
+
+        <h1>I build AI agents that <span>take action</span>, not just answer questions.</h1>
+        <p class="role">AI Developer · AI Agents Developer · AI Automation & n8n Specialist</p>
+        <p class="desc">I design intelligent, production-ready workflows that connect LLMs, APIs, and no-code orchestration — turning repetitive business processes into autonomous systems, using n8n, RAG pipelines, and MCP.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="Sharjeel Shahid Rajpoot - AI Developer resume.pdf" target="_blank">Download résumé</a>
+        </div>
+      </div>
+
+      <div class="flow-card">
+        <div class="tag"><span>workflow.json</span><span class="status">● running</span></div>
+        <svg class="flow" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <path id="p1" d="M60,40 C120,40 100,110 160,110" />
+            <path id="p2" d="M260,110 C300,110 280,40 340,40" />
+            <path id="p3" d="M160,110 L 260,110" />
+          </defs>
+          <path class="flow-path active" d="M60,40 C120,40 100,110 160,110" />
+          <path class="flow-path active" d="M160,110 L 260,110" />
+          <path class="flow-path active" d="M260,110 C300,110 280,40 340,40" />
+          <path class="flow-path" d="M110,140 C130,170 160,180 190,180 C 220,180 240,150 255,132" />
+
+          <circle class="flow-dot" r="3.4">
+            <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion>
+          </circle>
+          <circle class="flow-dot" r="3.4">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="0.9s"><mpath href="#p3"/></animateMotion>
+          </circle>
+          <circle class="flow-dot" r="3.4">
+            <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.8s"><mpath href="#p2"/></animateMotion>
+          </circle>
+
+          <rect class="node-rect" x="16" y="20" width="88" height="40" rx="9"/>
+          <text class="node-text" x="30" y="36">Trigger</text>
+          <text class="node-sub" x="30" y="50">WhatsApp / Webhook</text>
+
+          <rect class="node-rect hi" x="112" y="90" width="96" height="40" rx="9"/>
+          <text class="node-text" x="126" y="106">AI Agent</text>
+          <text class="node-sub" x="126" y="120">LLM · RAG</text>
+
+          <rect class="node-rect" x="60" y="150" width="100" height="40" rx="9"/>
+          <text class="node-text" x="74" y="166">Vector DB</text>
+          <text class="node-sub" x="74" y="180">Knowledge base</text>
+
+          <rect class="node-rect" x="216" y="90" width="88" height="40" rx="9"/>
+          <text class="node-text" x="230" y="106">n8n</text>
+          <text class="node-sub" x="230" y="120">Orchestration</text>
+
+          <rect class="node-rect" x="316" y="20" width="90" height="40" rx="9"/>
+          <text class="node-text" x="330" y="36">Action</text>
+          <text class="node-sub" x="330" y="50">API / DB / Msg</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num">7+</div><div class="lbl">Projects shipped</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">US client builds</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">AI internships</div></div>
+      <div class="stat"><div class="num">n8n</div><div class="lbl">Core automation stack</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2>From answering questions to running the workflow.</h2>
+      <p style="margin-top:22px;">I'm <strong>Sharjeel Shahid Rajpoot</strong>, an AI Agents Developer and AI Automation Engineer focused on building intelligent systems that don't just respond — they <strong>act</strong>. My work sits at the intersection of Large Language Models, no-code/low-code orchestration, and real business processes.</p>
+      <p>I turn complex operational problems into scalable automation by combining <strong>n8n</strong>, <strong>OpenAI APIs</strong>, the <strong>Model Context Protocol (MCP)</strong>, vector databases, and RAG pipelines — building autonomous assistants and multi-agent workflows that reduce manual work and improve productivity for real clients.</p>
+      <p>Currently pursuing a BS in Computer Science at NUML, Lahore, while shipping production AI systems for clients in the US and building my own tools on the side.</p>
+      <div class="quote-block">"I design AI systems that take action — not just chat."</div>
+    </div>
+    <div class="reveal" style="display:flex; flex-direction:column; gap:18px;">
+      <div class="portrait-card">
+        <img src="services-flyer.jpg" alt="Sharjeel Shahid Rajpoot">
+        <div class="portrait-tag">
+          <span class="eyebrow" style="margin-bottom:4px;">Based in</span>
+          <span style="font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15px;">Lahore, Pakistan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Services</div>
+      <h2>How I can help your business</h2>
+      <p>Freelance and contract services for founders and teams who want to automate real work — not just add a chatbot.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <span class="idx">01</span>
+        <h3>AI Agent Development</h3>
+        <p>Custom AI agents powered by LLMs that understand context and take real actions in your systems.</p>
+        <ul>
+          <li>Task-specific autonomous agents</li>
+          <li>LLM prompt & system design</li>
+          <li>Tool/API-calling agents</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="idx">02</span>
+        <h3>Workflow Automation (n8n)</h3>
+        <p>End-to-end business process automation — connecting your tools so work happens without manual steps.</p>
+        <ul>
+          <li>n8n workflow design & build</li>
+          <li>Multi-app process automation</li>
+          <li>Error handling & monitoring</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="idx">03</span>
+        <h3>AI Chatbots & Assistants</h3>
+        <p>Conversational assistants for WhatsApp, web, or internal tools that handle real customer interactions.</p>
+        <ul>
+          <li>WhatsApp Business automation</li>
+          <li>Customer support bots</li>
+          <li>Order & booking flows</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="idx">04</span>
+        <h3>RAG & Knowledge Systems</h3>
+        <p>Give your AI accurate, up-to-date answers grounded in your own documents and data.</p>
+        <ul>
+          <li>Retrieval-Augmented Generation pipelines</li>
+          <li>Vector database setup</li>
+          <li>Knowledge base integration</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="idx">05</span>
+        <h3>API & Third-Party Integrations</h3>
+        <p>Connect the tools you already use — CRMs, sheets, messaging apps, and internal systems — into one workflow.</p>
+        <ul>
+          <li>REST API integration</li>
+          <li>Google Sheets / DB syncing</li>
+          <li>Custom backend endpoints (FastAPI)</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="idx">06</span>
+        <h3>AI-Powered Web Apps</h3>
+        <p>Full-stack apps and interfaces that put your AI system in front of real users.</p>
+        <ul>
+          <li>React front-ends</li>
+          <li>FastAPI / Node.js backends</li>
+          <li>Deployment (Render, Vercel, Hugging Face)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">How I work</div>
+      <h2>A simple, repeatable process</h2>
+    </div>
+    <div class="process reveal">
+      <div class="p-step">
+        <div class="n">01</div>
+        <h3>Discover</h3>
+        <p>Understand the manual process or bottleneck you want automated.</p>
+      </div>
+      <div class="p-step">
+        <div class="n">02</div>
+        <h3>Design</h3>
+        <p>Map the workflow — triggers, data sources, and the actions the agent should take.</p>
+      </div>
+      <div class="p-step">
+        <div class="n">03</div>
+        <h3>Automate</h3>
+        <p>Build the agent and workflow in n8n, connected to the LLMs and APIs it needs.</p>
+      </div>
+      <div class="p-step">
+        <div class="n">04</div>
+        <h3>Deploy & Support</h3>
+        <p>Ship it, monitor it, and refine it as your process evolves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Toolkit</div>
+      <h2>What I build with</h2>
+      <p>The stack behind every agent and workflow I ship — from orchestration to interface.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-card reveal">
+        <div class="icon">AI</div>
+        <h3>AI & Automation</h3>
+        <div class="tags"><span>LLMs</span><span>n8n</span><span>MCP</span><span>RAG</span><span>Prompt Engineering</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">Py</div>
+        <h3>Programming</h3>
+        <div class="tags"><span>Python</span><span>REST APIs</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">&lt;/&gt;</div>
+        <h3>Frontend</h3>
+        <div class="tags"><span>React.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind</span><span>Bootstrap</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">API</div>
+        <h3>Backend</h3>
+        <div class="tags"><span>FastAPI</span><span>Node.js</span><span>Express.js</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">DB</div>
+        <h3>Database</h3>
+        <div class="tags"><span>MySQL</span><span>Vector DBs</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">▲</div>
+        <h3>Deploy & Tools</h3>
+        <div class="tags"><span>Docker</span><span>Hugging Face</span><span>Render</span><span>Vercel</span><span>Git</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Selected work</div>
+      <h2>Projects</h2>
+      <p>A mix of client automation systems and self-driven AI builds. A few have live demos below — send me the remaining GitHub repo links and I'll point each "Source" button to its exact project.</p>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>SSR Restaurant — WhatsApp Automation</h3>
+          <span class="badge client">US Client</span>
+        </div>
+        <p>Built an AI-powered WhatsApp Business automation system for a US-based restaurant. Automated menu inquiries, order placement, FAQs, and customer support through AI-driven workflows, using Google Sheets as a live knowledge base.</p>
+        <div class="proj-tags"><span>n8n</span><span>WAHA</span><span>Docker</span><span>WhatsApp Business API</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>MediEase — AI Health Assistant</h3>
+          <span class="badge client">US Client</span>
+        </div>
+        <p>An AI-powered medical assistant that predicts likely conditions from user-reported symptoms using a Decision Tree model, with a full pipeline from preprocessing to real-time inference and an interactive assessment interface.</p>
+        <div class="proj-tags"><span>Python</span><span>Scikit-learn</span><span>Decision Trees</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://mind-ease-ai-powered-medical-health.vercel.app/" target="_blank">↗ Live</a>
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>AI Personal Voice Assistant</h3>
+          <span class="badge personal">Personal</span>
+        </div>
+        <p>A Python voice assistant that plays music, fetches live news and weather, sets reminders, answers questions via Wikipedia, and sends WhatsApp messages — all through speech commands using STT/TTS and multiple API integrations.</p>
+        <div class="proj-tags"><span>Python</span><span>Speech-to-Text</span><span>Text-to-Speech</span><span>APIs</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>AI Movie Recommendation System</h3>
+          <span class="badge personal">Personal</span>
+        </div>
+        <p>Recommends similar movies using cosine similarity over film metadata, pulling posters and details live from the TMDB API, wrapped in a responsive Streamlit interface with dark/light mode.</p>
+        <div class="proj-tags"><span>Python</span><span>Streamlit</span><span>TMDB API</span><span>Cosine Similarity</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>Weather Dashboard</h3>
+          <span class="badge personal">Personal</span>
+        </div>
+        <p>A responsive React web app for checking real-time weather by city, with a clean dashboard layout for current conditions and forecasts.</p>
+        <div class="proj-tags"><span>React.js</span><span>REST API</span><span>Tailwind CSS</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://weather-dashboard-web-app.vercel.app/" target="_blank">↗ Live</a>
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>Fit Club</h3>
+          <span class="badge personal">Personal</span>
+        </div>
+        <p>A React-based fitness/gym web app showcasing membership plans and class schedules with a modern, responsive interface.</p>
+        <div class="proj-tags"><span>React.js</span><span>CSS3</span><span>Responsive UI</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top">
+          <h3>E-Commerce Website</h3>
+          <span class="badge personal">Personal</span>
+        </div>
+        <p>A full-featured online store front-end with product browsing, cart, and checkout flow, built and deployed as a responsive web app.</p>
+        <div class="proj-tags"><span>React.js</span><span>REST API</span><span>Responsive UI</span></div>
+        <div class="proj-footer">
+          <a class="proj-link" href="https://e-commerce-website-iota-lyart.vercel.app/" target="_blank">↗ Live</a>
+          <a class="proj-link" href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">↗ Source</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-date">Jan 2026 — Apr 2026</div>
+        <h3>AI Intern</h3>
+        <div class="org">DigiMark Developers · Lahore, Pakistan</div>
+        <ul>
+          <li>Assisted in developing AI-based applications using Python.</li>
+          <li>Performed data preprocessing and machine learning tasks.</li>
+          <li>Worked with REST APIs for AI feature integration.</li>
+          <li>Participated in testing, debugging, and documenting project features.</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date">Jun 2025 — Sep 2025</div>
+        <h3>AI Intern</h3>
+        <div class="org">Tech Implement · Lahore, Pakistan</div>
+        <ul>
+          <li>Learned Python fundamentals for AI development.</li>
+          <li>Explored machine learning concepts and data preprocessing.</li>
+          <li>Built AI applications under mentor guidance.</li>
+          <li>Gained exposure to REST APIs and LLM-based applications.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Education</div>
+      <h2>Academic background</h2>
+    </div>
+    <div class="edu-card reveal">
+      <div>
+        <h3>BS Computer Science</h3>
+        <div class="org">The National University of Modern Languages (NUML), Lahore</div>
+      </div>
+      <div class="date">Sept 2023 — Present</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Get in touch</div>
+    <h2>Let's build something that automates itself.</h2>
+    <p>Open to freelance projects and full-time roles building AI agents and automation systems. Reach out and let's talk about your workflow.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:shahidsharjeel117@gmail.com">shahidsharjeel117@gmail.com</a>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/sharjeel-shahid-rajpoot-2523" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/sharjeel-shahid-rajpoot-98708036a" target="_blank">LinkedIn</a>
+      <a href="Sharjeel_Shahid_Rajpoot_Resume.pdf" target="_blank">Résumé (PDF)</a>
+    </div>
+    <div class="foot-bottom">© 2026 Sharjeel Shahid Rajpoot — Built with intent, not a template.</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
